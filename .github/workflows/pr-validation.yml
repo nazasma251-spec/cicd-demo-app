@@ -1,0 +1,18 @@
+name: Pull Request Validation
+on:
+  pull_request:
+    branches: [ main ]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run tests
+        run: npm test
+      - name: Validate HTML
+        run: grep -q "<!DOCTYPE html>" src/index.html && echo "Valid HTML DOCTYPE found"

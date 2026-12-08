@@ -1,0 +1,13 @@
+name: Deployment Notifications
+on:
+  workflow_run:
+    workflows: ["CI/CD Pipeline"]
+    types:
+      - completed
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - name: Deployment Success Notification
+        run: echo "Deployment completed successfully!"
