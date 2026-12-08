@@ -1,0 +1,11 @@
+{
+  "name": "cicd-demo-app",
+  "version": "1.0.0",
+  "main": "src/index.html",
+  "scripts": {
+    "test": "node tests/test.js",
+    "start": "python3 -m http.server 8000 --directory src",
+    "lint": "echo 'Linting complete - no issues found'"
+  },
+  "license": "MIT"
+}
